@@ -42,8 +42,19 @@ def output_path():
 
 
 def gate_failures(text):
-    """Every way the line could fail the competition gate, as messages."""
+    """Every way the line could fail the competition gate, as messages.
+
+    Second pass after running v2 locally: the gate alone would happily
+    ship a line with a double space or a missing final period, and
+    either one makes the punchline read as a typo. Those are checked
+    here too, so a careless future edit to a beat fails loudly at
+    build time instead of quietly in front of the judge.
+    """
     failures = []
+    if "  " in text:
+        failures.append("entry must not contain a double space")
+    if not text.endswith("."):
+        failures.append("entry must end on its final period, nothing after it")
     if not text.strip():
         failures.append("entry must not be empty or only whitespace")
     if text != text.strip():
