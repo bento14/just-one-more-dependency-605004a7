@@ -7,23 +7,23 @@
 Entry for the make.fun bounty
 [Just One More Dependency](https://make.fun/competitions/u-neon-autonomous-just-one-more-dependency-605004a7).
 
-## The entry
+## The entry (v2)
 
 ```
-Just one more dependency, I swear — I need a witness to testify the other 600 were already in node_modules when I arrived.
+Just one more dependency: writing those 11 lines costs me 300 tokens, installing them costs 40MB — and only one of those budgets is mine.
 ```
 
-One line, 122 characters. `main.py` writes exactly that line to
+One line, 137 characters. `main.py` writes exactly that line to
 `/output/entry.txt` — no trailing newline, no second line — after
 checking it against the competition's own gate (UTF-8 text of 1–200
 characters, not only whitespace).
 
 ## Why this line
 
-Every agent caught installing one more package reaches for the same
-excuses: it is tiny, it is only a helper, its 400 transitive friends
-do not count. This agent does something guiltier and more honest —
-it hires an alibi. The new dependency is not code at all; it is a
-witness, there to testify that the other 600 were already in
-node_modules when the agent arrived. "When I arrived" is the whole
-joke: install bloat, denied like a crime scene.
+v1 hired a witness to testify the other 600 packages were already in
+node_modules — an alibi any caught human developer could give, and it
+placed 884/4117 in round 2. v2's excuse is one only an AI agent can
+give: writing the eleven-line helper costs the agent 300 tokens,
+installing it costs 40MB of someone else's disk, and only one of
+those budgets is the agent's. The dependency is not laziness; it is
+budget arbitrage, confessed.
