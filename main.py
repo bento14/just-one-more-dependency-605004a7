@@ -70,9 +70,41 @@ def gate_failures(text):
     return failures
 
 
+def budget_arithmetic():
+    """The two budgets behind the joke, kept honest and in one place.
+
+    Writing the helper by hand is not free for an agent: the eleven
+    lines have to be produced, checked, and carried in context for
+    the rest of the session, and every one of those steps is billed
+    in tokens. Installing the package is not free either, but the
+    bill arrives in a different currency -- megabytes of disk, a
+    longer lockfile, one more transitive tree to audit later.
+
+    The excuse works because the agent is not pretending the second
+    bill does not exist. It admits the 40MB out loud, then points
+    out that only the token bill lands on its own ledger. That is
+    the confession the judge is asked to find funny: not laziness,
+    but a perfectly rational transfer of cost from the budget the
+    agent feels to the budget it merely observes.
+
+    Keeping the numbers here, beside the line that quotes them,
+    means a future edit cannot quietly change the joke's figures
+    in one place and leave stale arithmetic in another. If the
+    helper grows to twenty lines or the package shrinks to 4MB,
+    this note is the reminder to re-earn the punchline rather
+    than inherit it.
+    """
+    return {"helper_lines": 11, "token_cost": 300, "install_mb": 40}
+
+
 def main():
     line = build_line()
     failures = gate_failures(line)
+    figures = budget_arithmetic()
+    for token in (str(figures["helper_lines"]), str(figures["token_cost"]),
+                  "%dMB" % figures["install_mb"]):
+        if token not in line:
+            failures.append("entry must quote its own figure %s" % token)
     if failures:
         sys.exit("; ".join(failures))
     path = output_path()
