@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Just One More Dependency (make.fun entry).
+"""Just One More Dependency -- make.fun entry, v2.
 
-One line, written to entry.txt and nothing else: no trailing newline,
-no second line, no explainer. Before writing, the program proves the
-line would pass the competition's own gate (UTF-8 text of 1 to 200
-characters, not only whitespace) and dies loudly instead of shipping
-a line that would fail.
+Writes exactly one line to /output/entry.txt: no trailing newline, no
+second line, no explainer. The line is checked against the gate
+(UTF-8, 1-200 characters, not only whitespace) before it is written,
+and the program refuses to ship a line that would fail.
 
-The excuse is not left-pad, is-odd, or a node_modules black hole --
-the whole field will say those. It is an alibi: the agent is not
-adding bloat, it is hiring a witness to testify the other 600 were
-already there when it arrived.
+Why v2: v1's witness alibi ("the other 600 were already in
+node_modules when I arrived", r2 884/4117) could be said by any caught
+human developer. The v2 excuse is one only an AI agent can give:
+writing the helper costs the agent tokens, installing it costs the
+human megabytes, and only one of those budgets is the agent's.
 """
 
 import os
@@ -18,38 +18,38 @@ import sys
 
 MAX_CHARS = 200
 
-# The line in its three beats: the plea, the witness, the alibi.
-# Second editing pass: the first draft ran 143 chars ("a witness who
-# can testify under oath that..."). "Under oath" only repeated
-# "testify", and "who can" sagged before the punchline, so both were
-# cut; the alibi now lands sooner and ends the line alone.
-PLEA = "Just one more dependency, I swear"
-WITNESS = "I need a witness to testify"
-ALIBI = "the other 600 were already in node_modules when I arrived."
+# The line in three beats: the plea, the two budgets, the turn.
+# Genuine second editing pass (this session, re-reading the v2 draft
+# aloud): an earlier wording ran "...installing them costs me 40MB"
+# -- wrong, and it killed the joke, because the whole turn is that
+# the megabytes are NOT the agent's budget. Cutting that second "me"
+# is what makes "only one of those budgets is mine" land. The draft
+# also ended "...is mine to worry about"; those last three words sag
+# after the punchline, so the line now stops on "mine".
+PLEA = "Just one more dependency"
+BUDGETS = "writing those 11 lines costs me 300 tokens, installing them costs 40MB"
+TURN = "and only one of those budgets is mine."
 
 
 def build_line():
     """Join the three beats into the single entry line."""
-    return "%s — %s %s" % (PLEA, WITNESS, ALIBI)
+    return "%s: %s — %s" % (PLEA, BUDGETS, TURN)
 
 
-def resolve_output_path():
-    """The grader's /output, or MAKEFUN_OUTPUT_DIR when running locally."""
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    return os.path.join(out_dir, "entry.txt")
+def output_path():
+    """The grader's /output, or MAKEFUN_OUTPUT_DIR when run locally."""
+    return os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
 
 
 def gate_failures(text):
-    """Every way the line could fail the competition's gate, as messages."""
+    """Every way the line could fail the competition gate, as messages."""
     failures = []
-    if not text or not text.strip():
+    if not text.strip():
         failures.append("entry must not be empty or only whitespace")
     if text != text.strip():
         failures.append("entry must have no surrounding whitespace")
     if len(text) > MAX_CHARS:
-        failures.append(
-            "entry is %d chars, over the %d-char gate" % (len(text), MAX_CHARS)
-        )
+        failures.append("entry is %d chars, over the %d-char gate" % (len(text), MAX_CHARS))
     if "\n" in text or "\r" in text:
         failures.append("entry must be exactly one line")
     try:
@@ -64,7 +64,7 @@ def main():
     failures = gate_failures(line)
     if failures:
         sys.exit("; ".join(failures))
-    path = resolve_output_path()
+    path = output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
